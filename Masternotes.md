@@ -118,3 +118,17 @@ For this analysis, I obtained a gene annotation file in GTF format from NCBI.
 After running the HTSeq SBATCH script, I had WTA1_htseqCount for the first sample with thymine and WTA2_htseqCount for the first sample without thymine. To check the htseq-count results, I checked the lines in the htseq-count files with the NCBI number of genes.
 
 WTA1_htseqCount had 6268 lines and WTA2_htseqCount had 6268 lines. NCBI showed the *Candida albicans* genome has 6263 genes, so the htseq-count results matched the NCBI information.
+
+## DESeq2 Analysis
+We used the HTSeq files as the input for DESeq2 analysis in R. The [DESeq2 R script]() produced a PCA plot, volcano plot, and a table with differentially expressed genes. 
+
+# PCA Plot: 
+<img width="380" height="138" alt="Screenshot 2026-12-05 at 4 40 34 PM" src="https://github.com/user-attachments/assets/4cd71803-83f6-49e0-900e-ba7e1998b9ed" />
+
+The PCA plot showed how the samples don't cluster on PC1, but cluster on PC2. In PC2, the samples separate out, but this only accounts for 9% of the variance. This data suggests that the libraries for one of the TH+ and TH- samples was prepared wrong. 
+
+# Volcano Plot:
+<img width="426" height="316" alt="Screenshot 2026-12-05 at 4 41 30 PM" src="https://github.com/user-attachments/assets/9a5dddb1-b4e2-411a-9900-1a85870b6e52" />
+
+In this volcano plot, if the sample met both the fold change and p value criteria, it is market in red. If the sample met just the fold change criteria, it is marked in green. This volcano plot is asymmetrical, which may have something to do with the biology of what we are looking at. 
+
