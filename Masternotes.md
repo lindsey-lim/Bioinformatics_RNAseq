@@ -120,7 +120,7 @@ After running the HTSeq SBATCH script, I had WTA1_htseqCount for the first sampl
 WTA1_htseqCount had 6268 lines and WTA2_htseqCount had 6268 lines. NCBI showed the *Candida albicans* genome has 6263 genes, so the htseq-count results matched the NCBI information.
 
 ## DESeq2 Analysis
-We used the HTSeq files as the input for DESeq2 analysis in R. The [DESeq2 R script]() produced a PCA plot, volcano plot, and a table with differentially expressed genes. 
+We used the HTSeq files as the input for DESeq2 analysis in R. The [DESeq2 R script](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/7eb630d9722cde9c3537c63e58458fc959c4d756/Scripts/calb_DESeq_script.R) produced a PCA plot, volcano plot, and a table with differentially expressed genes. 
 
 # PCA Plot: 
 <img width="380" height="138" alt="Screenshot 2026-12-05 at 4 40 34 PM" src="https://github.com/user-attachments/assets/4cd71803-83f6-49e0-900e-ba7e1998b9ed" />
