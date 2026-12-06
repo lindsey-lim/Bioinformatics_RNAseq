@@ -139,5 +139,5 @@ I added additional annotation information using the GTF File, adding the NCBI ge
 I combined the information from the GTF file with information from the DESeq2 to get this table:
 <img width="589" height="112" alt="Screenshot 2026-12-06 at 5 07 45 PM" src="https://github.com/user-attachments/assets/9d484f87-a08c-4f77-9c83-6dc06ed09493" />
 
-## Gene Ontology (GO) Analysis
-
+## Gene Ontology (GO) Enrichment Analysis
+GO Enrichment analysis was performed using PANTHER to identify biological processes that were overrepresented among the significantly upregulated genes in *C. albicans* grown under thiamine-absent conditions. The NCBI Gene IDs obtained from the GTF file were used as the input for the analysis.
