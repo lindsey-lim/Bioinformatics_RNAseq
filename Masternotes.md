@@ -142,6 +142,9 @@ I combined the information from the GTF file with information from the DESeq2 to
 ## Gene Ontology (GO) Enrichment Analysis
 GO Enrichment analysis was performed using PANTHER to identify biological processes that were overrepresented among the significantly upregulated genes in *C. albicans* grown under thiamine-absent conditions. The NCBI Gene IDs obtained from the GTF file were used as the input for the analysis.
 
+This was the PANTHER settings used for the analysis:
+<img width="213" height="180" alt="Screenshot 2026-12-06 at 6 41 26 PM" src="https://github.com/user-attachments/assets/7312e124-e76e-46be-ba1c-ead9d1e45fc2" />
+
 ### Results and Local Interpretation
 The GO enrichment analysis identified 26 significantly overrepresented biological processes (FDR < 0.05). 
 
