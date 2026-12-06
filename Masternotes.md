@@ -1,4 +1,4 @@
-### Description of Experimental Design
+## Description of Experimental Design
 
 This study investigates how thiamine availability affects gene expression and metabolic responses in *Candida albicans*, which is a commensal yeast that can cause a variety of pathologies. The experiment compares *C. albicans* grown under two conditions: Thi+ (growth in the presence of thiamine) and Thi- (growth in the absence of thiamine). Each treatment condition includes three biological replicate samples. For this analysis, I focused on the WTA1 and WTA2 samples. 
 
@@ -10,7 +10,7 @@ WTA1 thymine sample: WTA1_1.fq
 
 WTA1 non thymine sample: WTA1_2.fq
 
-### Raw Reads
+## Raw Reads
 
 The sequencing data consisted of paired-end reads, with separate FASTQ files containing the forward and reverse reads for each sample. For the WTA1 sample, the forward FASTQ file was WTA1_1.fq and the reverse FASTQ file was WTA1_2.fq. The number of original read pairs was 21098941. For the WTA2 sample, the forward FASTQ file was WTA2_1.fq, and the reverse FASTQ file was WTA2_2.fq. The number of original read pairs was 21972519. 
 
@@ -28,7 +28,7 @@ For the reverse reads, the main flagged modules were Per Tile Sequence Quality, 
 
 WTA2 Reverse: <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 50 49 PM" src="https://github.com/user-attachments/assets/c88c9184-bcba-4b88-85c0-69682cf6754c" /> <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 51 07 PM" src="https://github.com/user-attachments/assets/f7494d66-b31d-49c6-8428-cee4eccf4f3d" /> <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 51 18 PM" src="https://github.com/user-attachments/assets/c0f03740-0d2b-437c-aba0-54d321097174" />
 
-### Cleaning
+## Cleaning
 I used Trimmomatic to clean the paired-end sequencing reads before alignment. 
 
 [Trimmomatic Script](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/4480e4b229ef2ebed3e0fa842e05009ba0d211a9/Scripts/trimmomatic_RNAseq.SBATCH)
@@ -49,7 +49,7 @@ WTA2 Forward: <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 58 4
 
 WTA2 Reverse: <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 59 10 PM" src="https://github.com/user-attachments/assets/0e968546-3a4a-4441-9791-76bdc3d81192" /> <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 59 21 PM" src="https://github.com/user-attachments/assets/cf5ac529-7854-4de8-839b-16529ba685d1" />
 
-### Alignment
+## Alignment
 To align the cleaned sequencing reads, I first downloaded a *Candida albicans* reference genome from NCBI. 
 
 [Reference Genome](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/182/965/GCF_000182965.3_ASM18296v3/GCF_000182965.3_ASM18296v3_genomic.fna.gz)
@@ -92,7 +92,7 @@ I then sorted the BAM file using samtools sort WTA2.bam -o WTA2.srt.bam.
 
 Sorting organizes the alignments by genomic position, making the files easier to process in subsequent analyses. 
 
-### HTseq
+## HTseq
 To prepare for gene-level read counting, I created a Conda environment and installed HTSeq on the HPC system.
 
 I used the following commands: 
@@ -122,13 +122,22 @@ WTA1_htseqCount had 6268 lines and WTA2_htseqCount had 6268 lines. NCBI showed t
 ## DESeq2 Analysis
 We used the HTSeq files as the input for DESeq2 analysis in R. The [DESeq2 R script](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/7eb630d9722cde9c3537c63e58458fc959c4d756/Scripts/calb_DESeq_script.R) produced a PCA plot, volcano plot, and a table with differentially expressed genes. 
 
-# PCA Plot: 
+### PCA Plot 
 <img width="380" height="138" alt="Screenshot 2026-12-05 at 4 40 34 PM" src="https://github.com/user-attachments/assets/4cd71803-83f6-49e0-900e-ba7e1998b9ed" />
 
 The PCA plot showed how the samples don't cluster on PC1, but cluster on PC2. In PC2, the samples separate out, but this only accounts for 9% of the variance. This data suggests that the libraries for one of the TH+ and TH- samples was prepared wrong. 
 
-# Volcano Plot:
+### Volcano Plot
 <img width="426" height="316" alt="Screenshot 2026-12-05 at 4 41 30 PM" src="https://github.com/user-attachments/assets/9a5dddb1-b4e2-411a-9900-1a85870b6e52" />
 
 In this volcano plot, if the sample met both the fold change and p value criteria, it is market in red. If the sample met just the fold change criteria, it is marked in green. This volcano plot is asymmetrical, which may have something to do with the biology of what we are looking at. 
+
+### Differentially Expressed Genes
+The differentially expressed genes table can be found [here]().
+I added additional annotation information using the GTF File, adding the NCBI gene ID and GTF-gene name, using this code: grep -wFf significant_gene_annot_info GCF_000182965.3_ASM18296v3_genomic.gtf|grep "protein_coding"|cut -f9|cut -d ";" -f1,3,5|more
+
+I combined the information from the GTF file with information from the DESeq2 to get this table:
+<img width="589" height="112" alt="Screenshot 2026-12-06 at 5 07 45 PM" src="https://github.com/user-attachments/assets/9d484f87-a08c-4f77-9c83-6dc06ed09493" />
+
+## Gene Ontology (GO) Analysis
 
