@@ -141,3 +141,15 @@ I combined the information from the GTF file with information from the DESeq2 to
 
 ## Gene Ontology (GO) Enrichment Analysis
 GO Enrichment analysis was performed using PANTHER to identify biological processes that were overrepresented among the significantly upregulated genes in *C. albicans* grown under thiamine-absent conditions. The NCBI Gene IDs obtained from the GTF file were used as the input for the analysis.
+
+### Results and Local Interpretation
+The GO enrichment analysis identified 26 significantly overrepresented biological processes (FDR < 0.05). 
+
+<img width="383" height="300" alt="Screenshot 2026-12-06 at 6 32 09 PM" src="https://github.com/user-attachments/assets/07adf541-550e-4c3c-ac7d-8a964beefb3a" />
+
+Several of the most highly enriched biological processes were associated with thiamine biosynthesis and metabolism. In particular, 5 of the 6 genes associated with thiamine metabolism and all 4 genes associated with thiamine biosynthesis in the reference were present among the significantly upregulated genes. Furthermore, 4 of the 5 genes associated with thiamine-containing compound biosynthetic process and 2 of the 3 genes associated with thiamine diphosphate biosynthetic process were present among the significantly upregulated genes. These four processes exhibited a fold enrichment greater than 100. 
+
+Other significantly overrepresented biological processes included vitamin biosynthesis, pyrimidine-containing compound biosynthesis, sulfur compound biosynthesis, and vitamin B6 biosynthesis. These results suggest that many of the significantly upregulated genes under thiamine-absent conditions are involved in thiamine production and related metabolic processes.
+
+## Summary Table (with Biological Functions)
+I looked up each of the biological functions of the significantly differentially expressed genes using the NCBI Gene database and added it to the summery table. 
