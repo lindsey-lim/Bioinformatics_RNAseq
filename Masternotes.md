@@ -1,14 +1,23 @@
 ## Description of Experimental Design
 
-This study investigates how thiamine availability affects gene expression and metabolic responses in *Candida albicans*, which is a commensal yeast that can cause a variety of pathologies. The experiment compares *C. albicans* grown under two conditions: Thi+ (growth in the presence of thiamine) and Thi- (growth in the absence of thiamine). Each treatment condition includes three biological replicate samples. For this analysis, I focused on the WTA1 and WTA2 samples. 
+This study investigates how thiamine availability affects gene expression and metabolic responses in *Candida albicans*, which is a commensal yeast that can cause a variety of pathologies. The experiment compares *C. albicans* grown under two conditions: Thi+ (growth in the presence of thiamine) and Thi- (growth in the absence of thiamine). Each treatment condition includes three biological replicate samples, resulting in a total of six biological samples.
 
-The bioinformatics workflow consisted of assessing raw sequencing read quality using FastQC, trimming reads with Trimmomatic, aligning the cleaned reads to a *C. albicans* reference genome using Bowtie2, and preparing the aligned reads for gene-level quantification using HTseq. 
+The sequencing data consisted of paired-end reads, with separate FASTQ files with the forward and reverse reads for each biological sample.
 
-Files: 
+### Sequencing Files
 
-WTA1 thymine sample: WTA1_1.fq
+|Sample|Experimental Condition|Forward Reads|Reverse Reads|
+|---|---|---|----|
+|WTA1|Thi+|WTA1_1.fq|WTA1_2.fq|
+|WTA2|Thi-|WTA2_1.fq|WTA2_2.fq|
+|WTB1|Thi+|WTB1_1.fq|WTB1_2.fq|
+|WTB2|Thi-|WTB2_1.fq|WTB2_2.fq|
+|WTC1|Thi+|WTC1_1.fq|WTC1_2.fq|
+|WTC2|Thi-|WTC2_1.fq|WTC2_2.fq|
 
-WTA1 non thymine sample: WTA1_2.fq
+For the initial steps of the RNA-seq workflow, I worked with the WTA1 and WTA2 samples, representing growth in the presence and absence of thiamine, respectively. 
+
+The bioinformatics workflow consisted of assessing raw sequencing read quality using FastQC, trimming reads with Trimmomatic, aligning the cleaned reads to a *C. albicans* reference genome using Bowtie2, and quantifying gene-level read counts using HTSeq. DESeq2 was then used to identify differentially expressed genes between the two experimental conditions, followed by Gene Ontology (GO) enrichment analysis using PANTHER to investigate the biological significance of the differentially expressed genes.  
 
 ## Raw Reads
 
