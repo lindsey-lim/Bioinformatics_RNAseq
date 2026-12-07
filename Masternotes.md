@@ -133,7 +133,7 @@ The PCA plot showed how the samples don't cluster on PC1, but cluster on PC2. In
 In this volcano plot, if the sample met both the fold change and p value criteria, it is market in red. If the sample met just the fold change criteria, it is marked in green. This volcano plot is asymmetrical, which may have something to do with the biology of what we are looking at. 
 
 ### Differentially Expressed Genes
-The differentially expressed genes table can be found [here](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/ac7fe99cfc67fc25fb1906bde1777968d8aae13c/Scripts/signif_TH-vTH%2B_wnames.csv).
+The differentially expressed genes table can be found [here](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/71b58ef613f1a5e0526ec4bd555196d1ba88dcf7/Files/signif_TH-vTH%2B_wnames.csv).
 I added additional annotation information using the GTF File, adding the NCBI gene ID and GTF-gene name, using this code: grep -wFf significant_gene_annot_info GCF_000182965.3_ASM18296v3_genomic.gtf|grep "protein_coding"|cut -f9|cut -d ";" -f1,3,5|more
 
 I combined the information from the GTF file with information from the DESeq2 to get this table:
