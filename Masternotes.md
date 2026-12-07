@@ -21,7 +21,12 @@ The bioinformatics workflow consisted of assessing raw sequencing read quality u
 
 ## Raw Reads
 
-The sequencing data consisted of paired-end reads, with separate FASTQ files containing the forward and reverse reads for each sample. For the WTA1 sample, the forward FASTQ file was WTA1_1.fq and the reverse FASTQ file was WTA1_2.fq. The number of original read pairs was 21098941. For the WTA2 sample, the forward FASTQ file was WTA2_1.fq, and the reverse FASTQ file was WTA2_2.fq. The number of original read pairs was 21972519. 
+The sequencing data consisted of paired-end reads, with separate FASTQ files containing the forward and reverse reads for each sample. I first determined the number of original read pairs in the WTA1 and WTA2 samples.
+
+|Sample|Forward FASTQ File|Reverse FASTQ File|Number of Original Read Pairs|
+|---|---|---|----|
+|WTA1|WTA1_1.fq|WTA1_2.fq|21,098,941|
+|WTA2|WTA2_1.fq|WTA2_2.fq|21,972,519|
 
 I used FASTQC to evaluate the quality of the raw sequencing reads before trimmming. I examined the quality-control reports for both the forward and reverse reads and identified modules that were flagged as potential concerns. For both the forward and reverse reads of the WTA1 sample, the main flagged modules were Per Base Sequence Content, Per Sequence GC Content, and Sequence Duplication Levels. 
 
