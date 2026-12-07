@@ -155,4 +155,8 @@ Several of the most highly enriched biological processes were associated with th
 Other significantly overrepresented biological processes included vitamin biosynthesis, pyrimidine-containing compound biosynthesis, sulfur compound biosynthesis, and vitamin B6 biosynthesis. These results suggest that many of the significantly upregulated genes under thiamine-absent conditions are involved in thiamine production and related metabolic processes.
 
 ## Summary Table (with Biological Functions)
-I looked up each of the biological functions of the significantly differentially expressed genes using the NCBI Gene database and added it to the summery table. 
+I looked up each of the biological functions of the significantly differentially expressed genes using the NCBI Gene database and added it to the summary table. 
+
+The full summary table can be found [here](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/3d8f86eb0b87c7b37a5d891d5c64b27238bdfc55/Files/Summary%20Table.csv).
+
+## Biological Significance
