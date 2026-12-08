@@ -90,35 +90,32 @@ I aligned the cleaned forward and reverse reads from each sample to the indexed 
 
 [Bowtie2 Script](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/0b784226607903fda1915f0785caadcb39f11142/Scripts/bowtie2.SBATCH)
 
-For the WTA1 alignment, the input files were WTA1_1PE (forward) and WTA1_2PE (reverse). The output file was WTA1.sam. The percentage of read pairs that aligned concordantly exactly one time was 88.72%. For the WTA2 alignment, the input files were WTA2_1PE (forward) and WTA2_2PE (reverse). The output file was WTA2.sam. The percentage of read pairs that aligned concordantly exactly one time was 89.22%. 
+|Sample|Forward Input|Reverse Input|Output File|Aligned Concordantly Exactly Once|
+|---|---|---|---|---|
+|WTA1|WTA1_1PE|WTA1_2PE|WTA1.sam|88.72%|
+|WTA2|WTA2_1PE|WTA2_2PE|WTA2.sam|89.22%|
 
-This is the z01 with the alignment rates for the WTA1 alignment: 
+The alignment results were obtained from the Bowtie2 output files.
+
+WTA1 Alignment Results: 
 <img width="218" height="162" alt="Screenshot 2026-11-20 at 1 46 37 PM" src="https://github.com/user-attachments/assets/c1096eb9-73e0-4712-b76e-f90e497d37f7" />
 
-This is the z01 with the alignment rates for the WTA2 alignment:
+WTA2 Alignment Results:
 <img width="218" height="162" alt="Screenshot 2026-11-20 at 2 28 56 PM" src="https://github.com/user-attachments/assets/41bc5380-7c61-4b53-aeaf-97c3d7e96038" />
 
+Approximately 89% of the read pairs in both samples aligned concordantly exactly once to the reference genome, which indicates that the majority of the cleaned read pairs aligned to a single location with the expected paired-end orientation and distance. 
 
-WTA1.sam FastQC Flagged Modules:
+After alignment, I converted the SAM files into BAM format using SAMtools. BAM files contain the same alignment information as SAM files but in a compressed binary format.
 
-<img width="218" height="162" alt="Screenshot 2026-11-09 at 7 42 00 PM" src="https://github.com/user-attachments/assets/8313bc30-03c7-4cce-ac35-295efa4a37a0" />
-<img width="218" height="162" alt="Screenshot 2026-11-09 at 7 42 36 PM" src="https://github.com/user-attachments/assets/e6a0f56e-e882-4946-8ab2-ab09334e60a1" />
-<img width="218" height="162" alt="Screenshot 2026-11-09 at 7 42 51 PM" src="https://github.com/user-attachments/assets/7136969f-84b9-46db-b1df-545bde0f4088" />
+For WTA1, I used the following commands: 
+samtools view -S -b WTA1.sam > WTA1.bam
+samtools sort WTA1.bam -o WTA1.srt.bam 
 
-WTA2.sam FastQC Flagged Modules:
+For WTA2, I used the following commands: 
+samtools view -S -b WTA2.sam > WTA2.bam
+samtools sort WTA2.bam -o WTA2.srt.bam. 
 
-<img width="218" height="162" alt="Screenshot 2026-11-09 at 7 43 37 PM" src="https://github.com/user-attachments/assets/73337b20-ca5c-4ee2-a7f2-2ebbf7b90f8c" />
-<img width="218" height="162" alt="Screenshot 2026-11-09 at 7 43 49 PM" src="https://github.com/user-attachments/assets/f4646718-593f-4824-95fb-f1d85ae85c26" />
-
-After alignment, I converted the SAM files into BAM format using SAMtools. BAM files contain the same alignment as SAM files but in a compressed binary format. 
-
-For WTA1, I used: samtools view -S -b WTA1.sam > WTA1.bam
-I then sorted the BAM file using samtools sort WTA1.bam -o WTA1.srt.bam. 
-
-For WTA2, I used: samtools view -S -b WTA2.sam > WTA2.bam
-I then sorted the BAM file using samtools sort WTA2.bam -o WTA2.srt.bam. 
-
-Sorting organizes the alignments by genomic position, making the files easier to process in subsequent analyses. 
+Sorting organizes the alignments by genomic position. The sorted BAM files were subsequently used as input for HTSeq to quantify gene-level read counts. 
 
 ## HTseq
 To prepare for gene-level read counting, I created a Conda environment and installed HTSeq on the HPC system.
