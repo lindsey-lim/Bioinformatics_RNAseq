@@ -169,7 +169,9 @@ Principal component analysis (PCA) was used to visualize similarities and differ
 ### Volcano Plot
 <img width="426" height="316" alt="Screenshot 2026-12-05 at 4 41 30 PM" src="https://github.com/user-attachments/assets/9a5dddb1-b4e2-411a-9900-1a85870b6e52" />
 
-In this volcano plot, if the sample met both the fold change and p value criteria, it is market in red. If the sample met just the fold change criteria, it is marked in green. This volcano plot is asymmetrical, which may have something to do with the biology of what we are looking at. 
+The volcano plot was used to visualize the magnitude and statistical significance of changes in gene expression between the two treatment conditions across 6070 genes. The x-axis represents the log2 fold change and the y-axis represents the negative log10 of the adjusted p-value. Genes that met both the fold-change and adjusted p-value criteria were marked in red, genes that met only the fold-change criterion were marked in green, and genes that met neither criterion were marked in gray.
+
+The volcano plot was asymmetrical, with all genes that met both significance criteria exhibiting positive log2 fold changes. This indicates that these genes were upregulated under thiamine-absent conditions. Furthermore, several of these genes exhibited particularly large log2 fold changes and very low adjusted p-values. These results suggest that the transcriptional response of *C. albicans* to the absence of thiamine primarily involves the upregulation of specific genes. 
 
 ### Differentially Expressed Genes
 With the DESeq2 analysis, I got a table containing the significantly differentially expressed genes, which can be found [here](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/71b58ef613f1a5e0526ec4bd555196d1ba88dcf7/Files/signif_TH-vTH%2B_wnames.csv).
