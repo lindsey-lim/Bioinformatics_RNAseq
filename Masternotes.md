@@ -164,7 +164,7 @@ The [DESeq2 R script](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/
 ### PCA Plot 
 <img width="380" height="138" alt="Screenshot 2026-12-05 at 4 40 34 PM" src="https://github.com/user-attachments/assets/4cd71803-83f6-49e0-900e-ba7e1998b9ed" />
 
-The PCA plot showed how the samples don't cluster on PC1, but cluster on PC2. In PC2, the samples separate out, but this only accounts for 9% of the variance. This data suggests that the libraries for one of the TH+ and TH- samples was prepared wrong. 
+Principal component analysis (PCA) was used to visualize similarities and differences in overall gene expression among the six biological samples. PC1 accounted for 88% of the variance, while PC2 accounted for 9% of the variance. Along PC1, one biological replicate from each treatment condition was separated from the other two replicates of the same condition. However, along PC2, the samples clearly separated according to their treatment conditions, with the THi+ samples having positive PC2 values and the Thi- samples having negative PC2 values. This suggests that while thiamine availability contributes to differences in gene expression between the samples, it does not account for the largest source of variation in the dataset. Other factors, like differences in library preparation, may have contributed to the variation observed along PC1. 
 
 ### Volcano Plot
 <img width="426" height="316" alt="Screenshot 2026-12-05 at 4 41 30 PM" src="https://github.com/user-attachments/assets/9a5dddb1-b4e2-411a-9900-1a85870b6e52" />
@@ -172,16 +172,24 @@ The PCA plot showed how the samples don't cluster on PC1, but cluster on PC2. In
 In this volcano plot, if the sample met both the fold change and p value criteria, it is market in red. If the sample met just the fold change criteria, it is marked in green. This volcano plot is asymmetrical, which may have something to do with the biology of what we are looking at. 
 
 ### Differentially Expressed Genes
-The differentially expressed genes table can be found [here](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/71b58ef613f1a5e0526ec4bd555196d1ba88dcf7/Files/signif_TH-vTH%2B_wnames.csv).
-I added additional annotation information using the GTF File, adding the NCBI gene ID and GTF-gene name, using this code: grep -wFf significant_gene_annot_info GCF_000182965.3_ASM18296v3_genomic.gtf|grep "protein_coding"|cut -f9|cut -d ";" -f1,3,5|more
+With the DESeq2 analysis, I got a table containing the significantly differentially expressed genes, which can be found [here](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/71b58ef613f1a5e0526ec4bd555196d1ba88dcf7/Files/signif_TH-vTH%2B_wnames.csv).
 
-I combined the information from the GTF file with information from the DESeq2 to get this table:
+I added additional annotation information using the GTF annotation file to find the corresponding NCBI Gene IDs and gene sames. I used the following command to get the relevant annotation information: 
+grep -wFf significant_gene_annot_info GCF_000182965.3_ASM18296v3_genomic.gtf|grep "protein_coding"|cut -f9|cut -d ";" -f1,3,5|more
+
+I combined the annotation information from the GTF file with the results from the DESeq2 to get this table:
 <img width="589" height="112" alt="Screenshot 2026-12-06 at 5 07 45 PM" src="https://github.com/user-attachments/assets/9d484f87-a08c-4f77-9c83-6dc06ed09493" />
 
-## Gene Ontology (GO) Enrichment Analysis
-GO Enrichment analysis was performed using PANTHER to identify biological processes that were overrepresented among the significantly upregulated genes in *C. albicans* grown under thiamine-absent conditions. The NCBI Gene IDs obtained from the GTF file were used as the input for the analysis.
+THI4 and THI13 exhibited the largest positive log2 fold changes, indicating that these genes were particularly responsive to the absence of thiamine. 
 
-This was the PANTHER settings used for the analysis:
+## Gene Ontology (GO) Enrichment Analysis
+GO Enrichment analysis was performed using PANTHER to identify biological processes that were overrepresented among the significantly upregulated genes in *C. albicans* grown under thiamine-absent conditions. 
+
+The purpose of this analysis was to determine whether more differentially expressed genes were associated with particular biological processes than would be expected by chance based on the frequency of these biological processes in the reference gene set.
+
+The NCBI Gene IDs obtained from the GTF annotation file were used as input for the analysis. I focused on the Biological Process ontology to investigate the cellular processes associated with the significantly upregulated genes.
+
+### PANTHER Settings
 <img width="213" height="180" alt="Screenshot 2026-12-06 at 6 41 26 PM" src="https://github.com/user-attachments/assets/7312e124-e76e-46be-ba1c-ead9d1e45fc2" />
 
 ### Results and Local Interpretation
@@ -189,12 +197,16 @@ The GO enrichment analysis identified 26 significantly overrepresented biologica
 
 <img width="383" height="300" alt="Screenshot 2026-12-06 at 6 32 09 PM" src="https://github.com/user-attachments/assets/07adf541-550e-4c3c-ac7d-8a964beefb3a" />
 
-Several of the most highly enriched biological processes were associated with thiamine biosynthesis and metabolism. In particular, 5 of the 6 genes associated with thiamine metabolism and all 4 genes associated with thiamine biosynthesis in the reference were present among the significantly upregulated genes. Furthermore, 4 of the 5 genes associated with thiamine-containing compound biosynthetic process and 2 of the 3 genes associated with thiamine diphosphate biosynthetic process were present among the significantly upregulated genes. These four processes exhibited a fold enrichment greater than 100. 
+Several of the most highly enriched biological processes were associated with thiamine biosynthesis and metabolism. In particular, 5 of the 6 genes associated with thiamine metabolism and all 4 genes associated with thiamine biosynthesis in the reference were present among the significantly upregulated genes. Furthermore, 4 of the 5 genes associated with thiamine-containing compound biosynthetic process and 2 of the 3 genes associated with thiamine diphosphate biosynthetic process were present among the significantly upregulated genes. These four processes exhibited a fold enrichment greater than 100, indicating that substantially more genes associated with these processes were observed than would be expected by chance. 
 
-Other significantly overrepresented biological processes included vitamin biosynthesis, pyrimidine-containing compound biosynthesis, sulfur compound biosynthesis, and vitamin B6 biosynthesis. These results suggest that many of the significantly upregulated genes under thiamine-absent conditions are involved in thiamine production and related metabolic processes.
+Other significantly overrepresented biological processes included vitamin biosynthesis, pyrimidine-containing compound biosynthesis, sulfur compound biosynthesis, and vitamin B6 biosynthesis. 
+
+The GO enrichment results indicate that the significantly upregulated genes were not randomly distributed across biological processes but were particularly associated with thiamine biosynthesis and related metabolic processes. 
 
 ## Summary Table (with Biological Functions)
-I looked up each of the biological functions of the significantly differentially expressed genes using the NCBI Gene database and added it to the summary table. 
+To further find the biological significance of the differentially expressed genes, I used the NCBI Gene database to look up the biological functions of the individual genes using their NCBI Gene IDs.
+
+I added this information as an additional column in the summary table generated from the DeSeq2 results and GTF annotation file.
 
 The full summary table can be found [here](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/3d8f86eb0b87c7b37a5d891d5c64b27238bdfc55/Files/Summary%20Table.csv).
 
