@@ -118,6 +118,8 @@ samtools sort WTA2.bam -o WTA2.srt.bam.
 Sorting organizes the alignments by genomic position. The sorted BAM files were subsequently used as input for HTSeq to quantify gene-level read counts. 
 
 ## HTseq
+After the alignment, I used HTSeq to quantify the number of reads associated with each gene. These gene-level read counts were subsequently used to compare gene expression between the two experimental conditions.
+
 To prepare for gene-level read counting, I created a Conda environment and installed HTSeq on the HPC system.
 
 I used the following commands: 
@@ -140,12 +142,24 @@ For this analysis, I obtained a gene annotation file in GTF format from NCBI.
 
 [Annotation File](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/182/965/GCF_000182965.3_ASM18296v3/GCF_000182965.3_ASM18296v3_genomic.gtf.gz). 
 
-After running the HTSeq SBATCH script, I had WTA1_htseqCount for the first sample with thymine and WTA2_htseqCount for the first sample without thymine. To check the htseq-count results, I checked the lines in the htseq-count files with the NCBI number of genes.
+|Sample|Input File|Output File|
+|---|---|---|
+|WTA1|WTA1.srt.bam|WTA1_htseqCount|
+|WTA2|WTA2.srt.bam|WTA2_htseqCount|
 
-WTA1_htseqCount had 6268 lines and WTA2_htseqCount had 6268 lines. NCBI showed the *Candida albicans* genome has 6263 genes, so the htseq-count results matched the NCBI information.
+To check the htseq-count results, I compared the number of lines in each output file to the number of annotated genes reported by NCBI.
+
+|Sample|Number of Lines in HTSeq Output|
+|---|---|
+|WTA1|6268|
+|WTA2|6268|
+
+NCBI reported that the *Candida albicans* genome has 6263 genes, so the htseq-count results matched the NCBI information.
 
 ## DESeq2 Analysis
-We used the HTSeq files as the input for DESeq2 analysis in R. The [DESeq2 R script](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/7eb630d9722cde9c3537c63e58458fc959c4d756/Scripts/calb_DESeq_script.R) produced a PCA plot, volcano plot, and a table with differentially expressed genes. 
+We used the gene-level read counts obtained from HTSeq as input for differential gene expression analysis using DESeq2 in R. The purpose of this analysis was to identify genes that were differentially expressed between *C. albicans* grown in the presence and absence of thiamine.
+
+The [DESeq2 R script](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/7eb630d9722cde9c3537c63e58458fc959c4d756/Scripts/calb_DESeq_script.R) produced a PCA plot, volcano plot, and a table with the significantly differentially expressed genes. 
 
 ### PCA Plot 
 <img width="380" height="138" alt="Screenshot 2026-12-05 at 4 40 34 PM" src="https://github.com/user-attachments/assets/4cd71803-83f6-49e0-900e-ba7e1998b9ed" />
