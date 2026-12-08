@@ -7,7 +7,7 @@ The sequencing data consisted of paired-end reads, with separate FASTQ files wit
 ### Sequencing Files
 
 |Sample|Experimental Condition|Forward Reads|Reverse Reads|
-|---|---|---|----|
+|---|---|---|---|
 |WTA1|Thi+|WTA1_1.fq|WTA1_2.fq|
 |WTA2|Thi-|WTA2_1.fq|WTA2_2.fq|
 |WTB1|Thi+|WTB1_1.fq|WTB1_2.fq|
@@ -24,7 +24,7 @@ The bioinformatics workflow consisted of assessing raw sequencing read quality u
 The sequencing data consisted of paired-end reads, with separate FASTQ files containing the forward and reverse reads for each sample. I first determined the number of original read pairs in the WTA1 and WTA2 samples.
 
 |Sample|Forward FASTQ File|Reverse FASTQ File|Number of Original Read Pairs|
-|---|---|---|----|
+|---|---|---|---|
 |WTA1|WTA1_1.fq|WTA1_2.fq|21,098,941|
 |WTA2|WTA2_1.fq|WTA2_2.fq|21,972,519|
 
@@ -43,13 +43,25 @@ For the reverse reads, the main flagged modules were Per Tile Sequence Quality, 
 WTA2 Reverse: <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 50 49 PM" src="https://github.com/user-attachments/assets/c88c9184-bcba-4b88-85c0-69682cf6754c" /> <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 51 07 PM" src="https://github.com/user-attachments/assets/f7494d66-b31d-49c6-8428-cee4eccf4f3d" /> <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 51 18 PM" src="https://github.com/user-attachments/assets/c0f03740-0d2b-437c-aba0-54d321097174" />
 
 ## Cleaning
-I used Trimmomatic to clean the paired-end sequencing reads before alignment. 
+I used Trimmomatic to clean the paired-end sequencing reads before alignment. Trimming was performed to remove low-quality bases and reads that did not meet the specified quality and length criteria.
 
 [Trimmomatic Script](https://github.com/lindsey-lim/Bioinformatics_RNAseq/blob/4480e4b229ef2ebed3e0fa842e05009ba0d211a9/Scripts/trimmomatic_RNAseq.SBATCH)
 
-After trimming, I recorded the number of reads retained in the paired-end output files. In the WTA1 sample, there were 21098941 original read pairs and 20359567 paired-end reads were retained, leading to a 3.5% loss of reads. In the WTA2 sample, there were 21972519 original read pairs and 21188745 paired-ends were retained, leading to a 3.57% loss of reads. 
+After trimming, I recorded the number of read pairs retained in the paired-end output files.
 
-The cleaned paired-end files were named WTA1_1PE (WTA1 forward file), WTA1_2PE (WTA1 reverse file), WTA2_1PE (WTA2 forward file), and WTA2_2PE (WTA2 reverse file). 
+|Sample|Original Read Pairs|Retained Read Pairs|Percentage Retained|Percentage Not Retained as Pairs|
+|---|---|---|---|---|
+|WTA1|21,098,941|20,359,567|96.50%|3.50%|
+|WTA2|21,972,519|21,188,745|96.43%|3.57%|
+
+Both samples retained more than 96% of their original read pairs following trimming, indicating that the majority of the sequencing data was retained for subsequent analysis.
+
+The cleaned paired-end files used for alignment were:
+
+|Sample|Forward Reads|Reverse Reads|
+|---|---|---|
+|WTA1|WTA1_1PE|WTA1_2PE|
+|WTA2|WTA2_1PE|WTA2_2PE|
 
 I ran FastQC again on the cleaned reads to assess their quality after trimming. In the WTA1 sample forward and reverse reads, the main flagged modules were Per Sequence GC Content, Sequence Length Distribution, and Sequence Duplication Levels.
 
@@ -62,6 +74,8 @@ In the WTA2 sample forward and reverse reads, the main flagged modules were Sequ
 WTA2 Forward: <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 58 41 PM" src="https://github.com/user-attachments/assets/266b5fb2-c77e-4760-9f2b-7cf8deb04162" /> <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 58 53 PM" src="https://github.com/user-attachments/assets/e346c107-ce94-4b06-9a20-5523efd20061" />
 
 WTA2 Reverse: <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 59 10 PM" src="https://github.com/user-attachments/assets/0e968546-3a4a-4441-9791-76bdc3d81192" /> <img width="218" height="162" alt="Screenshot 2026-11-09 at 7 59 21 PM" src="https://github.com/user-attachments/assets/cf5ac529-7854-4de8-839b-16529ba685d1" />
+
+The cleaned paired-end reads were subsequently used for alignment to the reference genome.
 
 ## Alignment
 To align the cleaned sequencing reads, I first downloaded a *Candida albicans* reference genome from NCBI. 
